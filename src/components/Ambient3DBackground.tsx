@@ -102,7 +102,7 @@ export const Hero3DScene: React.FC = () => {
       <div className="ss-parallax-back">
         <svg
           viewBox="0 0 320 260"
-          className="w-full h-full text-[#0F766E]"
+          className="w-full h-full text-[#0F766E] ss-hero-network"
           fill="none"
         >
           {/* Connection arcs representing peer-to-peer skill sharing */}
@@ -179,5 +179,43 @@ export const Hero3DScene: React.FC = () => {
         <span className="hidden md:block ss-particle ss-particle-4" />
       </div>
     </div>
+  );
+};
+
+/**
+ * 3D continuously rotating gold time-credit coin (Y-axis spin).
+ * Automatic on mount, GPU-composited, pointer-events-none, and reduced-motion safe.
+ */
+export const SpinningGoldCoin: React.FC = () => {
+  const emblem = (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-4 h-4 text-[#78350F] drop-shadow-[0_1px_0_rgba(254,243,199,0.8)]"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M14.5 7.75A4.75 4.75 0 0 0 7.25 12a4.75 4.75 0 0 0 7.25 4.25"
+        stroke="currentColor"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 5.25V7.25M12 16.75V18.75"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+
+  return (
+    <span className="ss-coin-stage pointer-events-none select-none" aria-hidden="true">
+      <span className="ss-coin-spinner">
+        <span className="ss-coin-rim" />
+        <span className="ss-coin-face ss-coin-face-front">{emblem}</span>
+        <span className="ss-coin-face ss-coin-face-back">{emblem}</span>
+      </span>
+    </span>
   );
 };

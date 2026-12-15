@@ -17,6 +17,7 @@ import {
   WalletTransaction,
 } from '../types/skillswap';
 import { formatCreditsLabel, formatDateTimeFull } from '../logic/formatters';
+import { SpinningGoldCoin } from './Ambient3DBackground';
 
 interface WalletViewProps {
   activeMember: Member;
@@ -73,12 +74,15 @@ export const WalletView: React.FC<WalletViewProps> = ({
             <Wallet className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h1
-              id="wallet-heading"
-              className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]"
-            >
-              Credit Wallet
-            </h1>
+            <div className="flex items-center gap-2.5">
+              <h1
+                id="wallet-heading"
+                className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]"
+              >
+                Credit Wallet
+              </h1>
+              <SpinningGoldCoin />
+            </div>
             <p className="text-sm text-[#475569] mt-0.5">
               Ledger-backed time-credit accounting for{' '}
               <span className="text-[#0F172A] font-semibold">{activeMember.name}</span>.
