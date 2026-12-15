@@ -1,0 +1,6 @@
+{
+  "name": "SkillSwap",
+  "description": "Peer Skill Exchange & Time-Credit Platform — Teach one hour. Learn one hour. Keep every credit honest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
